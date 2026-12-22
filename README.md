@@ -48,6 +48,14 @@ Optional flags:
 - `--out` (default: `sample.wav`)
 - `--max-frames` (default: `400`)
 
+### 5. Colab Fine-Tuning (`ai4bharat/indic-parler-tts`, Apache 2.0)
+For human-sounding Malayalam speech with natural-language accent conditioning, open [colab/svara_parler_colab.ipynb](colab/svara_parler_colab.ipynb) in Google Colab (T4 GPU), upload `svara_recordings.zip`, and run the cells.
+
+You can also prepare the 44.1 kHz Hugging Face dataset locally using [colab/prepare_parler_dataset.py](colab/prepare_parler_dataset.py):
+```bash
+python colab/prepare_parler_dataset.py --data training/raw/svara_recordings.zip
+```
+
 ## Privacy
 The voice recordings will have it's metadata stripped, and will contain NO details about the person recording. 
 
