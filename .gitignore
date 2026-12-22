@@ -1,0 +1,8 @@
+.env
+node_modules/
+*.wav
+*.zip
+*.pt
+*.safetensors
+data/raw/
+data/metadata*.csv
