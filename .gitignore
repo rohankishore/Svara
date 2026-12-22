@@ -1,8 +1,10 @@
 .env
 node_modules/
+__pycache__/
 *.wav
 *.zip
 *.pt
 *.safetensors
-data/raw/
-data/metadata*.csv
+data/
+training/raw/
+checkpoints/

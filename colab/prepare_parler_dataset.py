@@ -73,7 +73,7 @@ def load_svara_records(data_path: Path, wav_out_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(description="Prepare Svara dataset for Indic Parler-TTS.")
-    parser.add_argument("--data", default="svara_recordings.zip", help="Path to svara_recordings.zip or folder")
+    parser.add_argument("--data", default="training/raw/svara_recordings.zip", help="Path to svara_recordings.zip or folder")
     parser.add_argument("--out", default="data/parler_dataset", help="Output directory for HF DatasetDict")
     parser.add_argument("--val-ratio", type=float, default=0.1, help="Validation split fraction")
     args = parser.parse_args()
