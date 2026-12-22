@@ -9,6 +9,9 @@ Recorded few voice of mine, and is now building a TinySvaraTTS model.
 ## The Plan
 Well, record as many audios as I can with transcripts, ideally in natural conversation. Currently aiming for 1 to 2 hours.
 
+## Contribute
+You can record audio clips and contribute directly to Svara at https://recordforsvara.vercel.app.
+
 ## Usage
 
 ### 1. Install dependencies
