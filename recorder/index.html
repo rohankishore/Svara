@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Svara Recorder</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:30rem;margin:auto;padding:16px}
+button,select{font:inherit;padding:12px;margin:4px 0;width:100%;box-sizing:border-box}
+label{display:block;margin:12px 0}
+#prompt{font-size:1.6rem;min-height:5rem}
+audio{width:100%}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>Svara Recorder</h1>
+
+<section id="setup">
+  <p>Your recordings and accent will be used to train a Malayalam voice model. A model trained on your voice may sound like you. Copies already downloaded cannot be recalled.</p>
+  <label><input type="radio" name="consent" value="train_only"> Train only (do not publish my recordings)</label>
+  <label><input type="radio" name="consent" value="publish"> Train and publish my recordings under CC-BY-4.0</label>
+  <label>Accent
+    <select id="accent"><option value="thrissur">Thrissur</option><option value="tvm">Thiruvananthapuram</option></select>
+  </label>
+  <label><input type="checkbox" id="adult"> I am 18 or older and I agree</label>
+  <button id="start">Start</button>
+</section>
+
+<section id="record" hidden>
+  <p id="info"></p>
+  <p id="prompt" lang="ml"></p>
+  <button id="rec">Record</button>
+  <audio id="player" controls hidden></audio>
+  <p id="warn" role="status"></p>
+  <button id="save" disabled>Save and next</button>
+  <button id="skip">Skip</button>
+  <hr>
+  <p id="count"></p>
+  <button id="upload">Upload</button>
+  <button id="export">Download zip</button>
+  <button id="reset">New speaker</button>
+</section>
+
+<script src="jszip.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
