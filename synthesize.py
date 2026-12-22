@@ -13,7 +13,9 @@ from model import TinySvaraTTS
 def main():
     parser = argparse.ArgumentParser(description="Generate speech from a TinySvaraTTS checkpoint.")
     parser.add_argument("--ckpt", default="checkpoints/svara_tiny.pt", help="Path to checkpoint")
-    parser.add_argument("--text", required=True, help="Malayalam or prompt text to synthesize")
+    text_group = parser.add_mutually_exclusive_group(required=True)
+    text_group.add_argument("--text", help="Malayalam or prompt text to synthesize")
+    text_group.add_argument("--text-file", help="Path to UTF-8 text file to synthesize")
     parser.add_argument("--accent", default="standard", help="Accent label (e.g. standard, thrissur, tvm)")
     parser.add_argument("--out", default="sample.wav", help="Output WAV path")
     parser.add_argument("--max-frames", type=int, default=400, help="Maximum mel frames")
@@ -33,7 +35,8 @@ def main():
     model.load_state_dict(ckpt["model_state"])
     model.eval()
 
-    token_ids = [vocab.get(ch, 1) for ch in args.text.strip()] or [1]
+    raw_text = Path(args.text_file).read_text(encoding="utf-8") if args.text_file else args.text
+    token_ids = [vocab.get(ch, 1) for ch in raw_text.strip()] or [1]
     text_tensor = torch.tensor([token_ids], dtype=torch.long)
     accent_id = torch.tensor([accent_to_id.get(args.accent, 0)], dtype=torch.long)
 
