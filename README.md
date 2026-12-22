@@ -4,7 +4,7 @@ A voice model built for Malayalam, and it's vast majority of accents, from *เดเ
 
 # Progress
 ### 23 December 2026
-Recorded few voice of mine, and is now building a TinySvaraTTS model. 
+Recorded few voice of mine, and is now building a TinySvaraTTS model.  Ran 40 epochs, and the voice was utter ass. 
 
 ## The Plan
 Well, record as many audios as I can with transcripts, ideally in natural conversation. Currently aiming for 1 to 2 hours.
