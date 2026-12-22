@@ -12,7 +12,7 @@ from model import TinySvaraTTS
 
 
 def _default_data_path() -> str:
-    for candidate in ("svara_recordings.zip", "data/raw"):
+    for candidate in ("svara_recordings.zip", "training/raw"):
         if Path(candidate).exists():
             return candidate
     return "svara_recordings.zip"
