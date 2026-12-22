@@ -12,10 +12,10 @@ from model import TinySvaraTTS
 
 
 def _default_data_path() -> str:
-    for candidate in ("svara_recordings.zip", "training/raw"):
+    for candidate in ("training/raw/svara_recordings.zip", "svara_recordings.zip", "training/raw"):
         if Path(candidate).exists():
             return candidate
-    return "svara_recordings.zip"
+    return "training/raw/svara_recordings.zip"
 
 
 def main():
