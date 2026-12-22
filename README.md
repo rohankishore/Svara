@@ -9,6 +9,42 @@ Recorded few voice of mine, and is now building a TinySvaraTTS model.
 ## The Plan
 Well, record as many audios as I can with transcripts, ideally in natural conversation. Currently aiming for 1 to 2 hours.
 
+## Usage
+
+### 1. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Prepare the dataset
+`train.py` expects a `.zip` export or an extracted folder containing:
+- `metadata.csv` with `file`, `text` (or `prompt`), and optional `accent` columns
+- `.wav` files listed in `file` (either at the root or inside a `wavs/` subfolder)
+
+If you omit `--data`, `train.py` checks `svara_recordings.zip` and `data/raw` by default.
+
+### 3. Train
+```bash
+python train.py --data training/raw/svara_recordings.zip
+```
+
+Optional flags:
+- `--epochs` (default: `40`)
+- `--batch-size` (default: `4`)
+- `--lr` (default: `1e-3`)
+- `--out` (default: `checkpoints/svara_tiny.pt`)
+
+### 4. Synthesize
+```bash
+python synthesize.py --text "എന്തൂട്ടാ" --accent standard --out sample.wav
+```
+
+Optional flags:
+- `--ckpt` (default: `checkpoints/svara_tiny.pt`)
+- `--accent` (default: `standard`)
+- `--out` (default: `sample.wav`)
+- `--max-frames` (default: `400`)
+
 ## Privacy
 The voice recordings will have it's metadata stripped, and will contain NO details about the person recording. 
 
